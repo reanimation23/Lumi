@@ -1,0 +1,12 @@
+{
+    "display_name": "Lumi script",
+    "loading_order": 1,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "",
+    "author": "me",
+    "version": "1.0.0",
+    "homePage": "",
+    "auto": true
+}

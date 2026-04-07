@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://dpowf2lddcosm"]
+
+[ext_resource type="Script" uid="uid://bf6u8shm1g24o" path="res://Lumi.gd" id="1_0gl0s"]
+[ext_resource type="Texture2D" uid="uid://cp31x61fgno3q" path="res://base.png" id="2_4uusn"]
+[ext_resource type="Texture2D" uid="uid://ce0odyqnjhn45" path="res://eyes_closed.png" id="3_xf2t0"]
+[ext_resource type="Texture2D" uid="uid://d2wsdcnn0a1gx" path="res://mouth_open.png" id="4_wk267"]
+[ext_resource type="Texture2D" uid="uid://vi6fd8jbe0re" path="res://mouth_smile.png" id="5_dipry"]
+
+[sub_resource type="Animation" id="Animation_ix1dw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mouth_open:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("mouth_smile:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_4v5mt"]
+resource_name = "smile"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mouth_smile:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="Animation" id="Animation_ejswx"]
+resource_name = "talking"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mouth_open:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0009999999, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3senk"]
+_data = {
+&"RESET": SubResource("Animation_ix1dw"),
+&"smile": SubResource("Animation_4v5mt"),
+&"talking": SubResource("Animation_ejswx")
+}
+
+[sub_resource type="Animation" id="Animation_mc06x"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("eyes_closed:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_axqqb"]
+resource_name = "blink"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("eyes_closed:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ooiup"]
+_data = {
+&"RESET": SubResource("Animation_mc06x"),
+&"blink": SubResource("Animation_axqqb")
+}
+
+[node name="Node2D" type="Node2D" unique_id=1033482607]
+script = ExtResource("1_0gl0s")
+
+[node name="base" type="Sprite2D" parent="." unique_id=752788888]
+position = Vector2(256, 384)
+texture = ExtResource("2_4uusn")
+
+[node name="eyes_closed" type="Sprite2D" parent="." unique_id=1681953585]
+visible = false
+position = Vector2(256, 384)
+texture = ExtResource("3_xf2t0")
+
+[node name="mouth_open" type="Sprite2D" parent="." unique_id=1656175497]
+visible = false
+position = Vector2(256, 384)
+texture = ExtResource("4_wk267")
+
+[node name="mouth_smile" type="Sprite2D" parent="." unique_id=1897183288]
+visible = false
+position = Vector2(256, 384)
+texture = ExtResource("5_dipry")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2077079909]
+libraries/ = SubResource("AnimationLibrary_3senk")
+
+[node name="AnimationPlayerBlink" type="AnimationPlayer" parent="." unique_id=910663275]
+libraries/ = SubResource("AnimationLibrary_ooiup")
