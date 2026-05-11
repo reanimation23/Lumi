@@ -1,4 +1,4 @@
-# Lumi
+# Lumi (ongoing project, not completed)
 
 A local AI chatbot with an animated character, text chat via SillyTavern, and real-time talking animations — all running on your own hardware.
 
